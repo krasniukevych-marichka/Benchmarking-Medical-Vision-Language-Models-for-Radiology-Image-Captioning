@@ -1,0 +1,14 @@
+{
+  "model": "MedMO-4B-Next",
+  "prompt_id": "caption_concepts1947_v2",
+  "n_samples": 2000,
+  "bleu1": 0.2002,
+  "bleu2": 0.1249,
+  "bleu3": 0.0795,
+  "bleu4": 0.0524,
+  "rougeL": 0.2764,
+  "cider": 0.5401,
+  "bertscore_f1": 0.8825,
+  "len_pred_words": 13.372,
+  "len_ref_words": 22.0345
+}

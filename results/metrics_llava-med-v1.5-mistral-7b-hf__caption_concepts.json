@@ -1,0 +1,14 @@
+{
+  "model": "llava-med-v1.5-mistral-7b-hf",
+  "prompt_id": "caption_concepts1947_v2",
+  "n_samples": 2000,
+  "bleu1": 0.1629,
+  "bleu2": 0.0791,
+  "bleu3": 0.0368,
+  "bleu4": 0.0177,
+  "rougeL": 0.1481,
+  "cider": 0.0709,
+  "bertscore_f1": 0.857,
+  "len_pred_words": 29.6225,
+  "len_ref_words": 22.0345
+}
