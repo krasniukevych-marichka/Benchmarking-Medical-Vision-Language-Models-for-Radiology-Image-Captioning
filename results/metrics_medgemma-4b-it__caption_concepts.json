@@ -1,0 +1,14 @@
+{
+  "model": "medgemma-4b-it",
+  "prompt_id": "caption_concepts1947_v2",
+  "n_samples": 2000,
+  "bleu1": 0.1866,
+  "bleu2": 0.099,
+  "bleu3": 0.0515,
+  "bleu4": 0.0269,
+  "rougeL": 0.1873,
+  "cider": 0.1843,
+  "bertscore_f1": 0.8659,
+  "len_pred_words": 16.456,
+  "len_ref_words": 22.0345
+}

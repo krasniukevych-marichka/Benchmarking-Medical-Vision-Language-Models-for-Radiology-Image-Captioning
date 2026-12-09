@@ -1,0 +1,14 @@
+{
+  "model": "Hulu-Med-4B",
+  "prompt_id": "caption_concepts1947_v2",
+  "n_samples": 2000,
+  "bleu1": 0.1812,
+  "bleu2": 0.0936,
+  "bleu3": 0.0491,
+  "bleu4": 0.0265,
+  "rougeL": 0.1627,
+  "cider": 0.095,
+  "bertscore_f1": 0.857,
+  "len_pred_words": 30.0415,
+  "len_ref_words": 22.0345
+}
