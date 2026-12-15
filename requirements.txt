@@ -1,0 +1,24 @@
+# Evaluation (enough to reproduce the metrics from saved predictions)
+pandas
+numpy
+evaluate
+rouge_score
+nltk
+absl-py
+bert_score
+pycocoevalcap
+
+# VLM inference and concept detector (GPU notebooks)
+torch
+torchvision
+transformers
+accelerate
+bitsandbytes
+pillow
+scikit-learn
+safetensors
+huggingface_hub
+matplotlib
+
+# Demo
+gradio>=5,<6
