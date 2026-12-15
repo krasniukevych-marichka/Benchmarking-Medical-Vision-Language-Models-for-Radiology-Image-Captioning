@@ -1,3 +1,4 @@
+import argparse
 import json
 import re
 from pathlib import Path
@@ -8,7 +9,7 @@ from bert_score import score as bert_score
 from pycocoevalcap.cider.cider import Cider
 
 PRED_FILE = "predictions/Hulu-Med-4B__caption_v1.jsonl"
-REFS_CSV = "test_captions.csv"
+REFS_CSV = "data/test_captions.csv"
 ID_COL = "ID"
 CAPTION_COL = "Caption"
 OUT_DIR = "results"
@@ -59,14 +60,20 @@ def score(df):
 
 
 def main():
-    refs = pd.read_csv(REFS_CSV).rename(columns={ID_COL: "image_id", CAPTION_COL: "caption_ref"})
+    ap = argparse.ArgumentParser(description="Score one predictions file against ROCOv2 reference captions.")
+    ap.add_argument("--pred", default=PRED_FILE, help="predictions .jsonl (image_id, caption, model, prompt_id)")
+    ap.add_argument("--refs", default=REFS_CSV, help="reference captions CSV (ID, Caption)")
+    ap.add_argument("--out", default=OUT_DIR, help="output directory for metrics JSON and per-sample CSV")
+    args = ap.parse_args()
+
+    refs = pd.read_csv(args.refs).rename(columns={ID_COL: "image_id", CAPTION_COL: "caption_ref"})
     refs = refs[["image_id", "caption_ref"]]
     refs["image_id"] = refs["image_id"].astype(str)
 
-    out = Path(OUT_DIR)
+    out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    df = load_pairs(PRED_FILE, refs)
+    df = load_pairs(args.pred, refs)
     df, stats = score(df)
 
     name = f"{stats['model']}__{stats['prompt_id']}"
